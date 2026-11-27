@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The personal and professional website of Gambo Basiru, Computer Science graduate, educator and technology enthusiast from Jigawa State, Nigeria.">
+  <meta name="theme-color" content="#071b3b">
+  <title>Gambo Basiru | Personal & Professional Portfolio</title>
+  <style>
+    :root {
+      --navy: #071b3b;
+      --navy-2: #0d2b59;
+      --blue: #174a8b;
+      --gold: #d8b45a;
+      --cream: #f7f8fb;
+      --ink: #182235;
+      --muted: #687386;
+      --white: #fff;
+      --line: #e5e9f0;
+      --shadow: 0 18px 45px rgba(7, 27, 59, .12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--ink); background: var(--cream); line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 20; background: rgba(7,27,59,.96);
+      backdrop-filter: blur(12px); color: var(--white); border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 800; letter-spacing: .3px; font-size: 1.15rem; }
+    .brand span { color: var(--gold); }
+    nav { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+    nav a { color: #e7edf8; font-size: .88rem; }
+    nav a:hover { color: var(--gold); }
+    .hero {
+      color: white; background:
+        radial-gradient(circle at 82% 25%, rgba(216,180,90,.18), transparent 28%),
+        linear-gradient(125deg, #06152f 0%, #0b2c5d 68%, #123d77 100%);
+      padding: 76px 0 82px; overflow: hidden;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 58px; }
+    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: 2.3px; font-weight: 700; font-size: .76rem; }
+    h1 { font-size: clamp(2.6rem, 6vw, 4.8rem); line-height: 1.06; margin: 14px 0 18px; letter-spacing: -1.8px; }
+    .hero p { color: #dce6f5; max-width: 620px; font-size: 1.08rem; }
+    .hero .accent { color: var(--gold); }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 20px; border-radius: 7px; font-weight: 700; font-size: .92rem; }
+    .btn-gold { background: var(--gold); color: #102342; }
+    .btn-outline { border: 1px solid rgba(255,255,255,.55); color: white; }
+    .portrait-frame { position: relative; max-width: 370px; margin: auto; }
+    .portrait-frame:before { content: ""; position: absolute; inset: 18px -18px -18px 18px; border: 2px solid var(--gold); border-radius: 18px; }
+    .portrait { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 25%; border-radius: 16px; box-shadow: 0 25px 60px rgba(0,0,0,.35); }
+    section { padding: 76px 0; }
+    .section-head { margin-bottom: 32px; }
+    .section-head .eyebrow { color: #9a7626; }
+    h2 { color: var(--navy); font-size: clamp(1.9rem, 4vw, 2.65rem); line-height: 1.2; margin: 8px 0 10px; }
+    .lead { color: var(--muted); max-width: 720px; margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: start; }
+    .card { background: white; border: 1px solid var(--line); border-radius: 14px; padding: 26px; box-shadow: 0 8px 24px rgba(15,35,65,.04); }
+    .card h3 { color: var(--navy); margin: 0 0 10px; font-size: 1.15rem; }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+    .fact { background: #f4f6fa; padding: 14px; border-radius: 10px; }
+    .fact small { display: block; color: var(--muted); font-size: .76rem; text-transform: uppercase; letter-spacing: .7px; }
+    .fact strong { color: var(--navy); font-size: .94rem; }
+    .timeline { border-left: 2px solid #d8e0ed; margin-left: 8px; padding-left: 25px; }
+    .item { position: relative; margin: 0 0 25px; }
+    .item:before { content: ""; position: absolute; left: -33px; top: 8px; width: 13px; height: 13px; border-radius: 50%; background: var(--gold); border: 3px solid white; box-shadow: 0 0 0 1px #d8e0ed; }
+    .item h3 { margin: 0; color: var(--navy); font-size: 1.05rem; }
+    .meta { color: #9a7626; font-weight: 700; font-size: .83rem; margin: 2px 0 5px; }
+    .item p { margin: 0; color: var(--muted); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .tag { padding: 8px 12px; background: #edf2f9; color: var(--navy-2); border-radius: 30px; font-size: .87rem; font-weight: 600; }
+    .cert { padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .cert:last-child { border-bottom: 0; padding-bottom: 0; }
+    .cert strong { display: block; color: var(--navy); }
+    .cert span { color: var(--muted); font-size: .9rem; }
+    .interests { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .interest { background: white; border: 1px solid var(--line); border-radius: 12px; padding: 20px; color: var(--navy); font-weight: 700; text-align: center; }
+    .contact { background: var(--navy); color: white; }
+    .contact h2 { color: white; }
+    .contact .lead { color: #d5dfef; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; }
+    .contact-card { border: 1px solid rgba(255,255,255,.17); background: rgba(255,255,255,.06); padding: 22px; border-radius: 12px; }
+    .contact-card small { display: block; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; }
+    .contact-card a, .contact-card p { color: white; overflow-wrap: anywhere; margin: 4px 0 0; }
+    footer { background: #041126; color: #b9c5d8; padding: 22px 0; font-size: .85rem; text-align: center; }
+    @media (max-width: 780px) {
+      .nav { padding: 15px 0; align-items: flex-start; flex-direction: column; }
+      nav { gap: 12px 16px; }
+      .hero { padding: 56px 0 65px; }
+      .hero-grid, .about-grid, .two-col, .contact-grid { grid-template-columns: 1fr; }
+      .hero-grid { gap: 42px; }
+      .portrait-frame { max-width: 300px; }
+      section { padding: 58px 0; }
+      .interests { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 420px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      .facts { grid-template-columns: 1fr; }
+      nav { font-size: .82rem; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home">GAMBO <span>BASIRU</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#about">Biography</a><a href="#education">Education</a><a href="#experience">Experience</a>
+      <a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Personal &amp; Professional Portfolio</div>
+        <h1>Gambo<br><span class="accent">Basiru</span></h1>
+        <p>Computer Science graduate, educator and technology enthusiast. Driven by knowledge, inspired by innovation, and committed to making a positive impact through technology and education.</p>
+        <div class="actions">
+          <a class="btn btn-gold" href="#about">Discover My Story</a>
+          <a class="btn btn-outline" href="#contact">Get in Touch</a>
+        </div>
+      </div>
+      <div class="portrait-frame">
+        <img class="portrait" src="assets/gambo-basiru-portrait.png" alt="Portrait of Gambo Basiru">
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">A little about me</div>
+        <h2>My Biography</h2>
+        <p class="lead">A journey shaped by education, curiosity, faith and a passion for ideas.</p>
+      </div>
+      <div class="about-grid">
+        <div>
+          <p>I was born in 1998 in Jata Village, Zareku District, Miga Local Government Area, Jigawa State, Nigeria.</p>
+          <p>I began my basic education in Zareku before proceeding to Government Science Technical College, Hadejia, for my secondary education. I later gained admission to Sule Lamido University, where I pursued a degree in Computer Science.</p>
+          <p>During my secondary school years, my ambition was to become an engineer, particularly in the field of Automotive Engineering. However, Allah had a different path planned for me, which eventually led me into the world of Computer Science and technology.</p>
+          <p>Since childhood, I have been someone with a curious mind, a strong ability to think critically, and a passion for generating new ideas. I enjoy exploring possibilities, finding solutions to problems, and thinking creatively about how things can be improved.</p>
+          <p>My journey has taught me that life does not always follow the path we initially imagine. Sometimes, a different direction opens the door to new opportunities, knowledge, and purpose.</p>
+        </div>
+        <aside class="card">
+          <h3>At a glance</h3>
+          <div class="facts">
+            <div class="fact"><small>Profession</small><strong>Computer Science Graduate</strong></div>
+            <div class="fact"><small>University</small><strong>Sule Lamido University</strong></div>
+            <div class="fact"><small>Based in</small><strong>Jigawa State, Nigeria</strong></div>
+            <div class="fact"><small>Interests</small><strong>Education &amp; Technology</strong></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" style="background:#fff">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Academic background</div><h2>Education</h2></div>
+      <div class="timeline">
+        <div class="item"><h3>B.Sc. Computer Science</h3><div class="meta">2017–2022 · Sule Lamido University, Kafin Hausa</div><p>Graduated with a CGPA of 4.21.</p></div>
+        <div class="item"><h3>Senior Secondary Certificate</h3><div class="meta">2014–2017 · Government Science Technical College, Hadejia</div></div>
+        <div class="item"><h3>Junior Secondary School Certificate</h3><div class="meta">2011–2014 · Zareku Junior Secondary School</div></div>
+        <div class="item"><h3>Primary School Leaving Certificate</h3><div class="meta">2005–2011 · Zareku Primary School</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Professional journey</div><h2>Experience</h2></div>
+      <div class="timeline">
+        <div class="item"><h3>National Youth Service Corps (NYSC)</h3><div class="meta">January 2024 · Bauchi State, Nigeria</div><p>Served as a class teacher, contributing to classroom teaching and learning.</p></div>
+        <div class="item"><h3>Industrial Attachment</h3><div class="meta">June 2021 · Galaxy Information Technology &amp; Telecommunications Limited</div><p>Completed a six-month industrial attachment, gaining experience in a professional technology environment.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" style="background:#fff">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">What I bring</div><h2>Skills &amp; Competencies</h2></div>
+      <div class="two-col">
+        <div class="card"><h3>Technical competencies</h3><div class="tag-list"><span class="tag">Research &amp; Data Analysis</span><span class="tag">Technical Literacy</span><span class="tag">Problem Solving</span></div></div>
+        <div class="card"><h3>Professional strengths</h3><div class="tag-list"><span class="tag">Teaching &amp; Mentorship</span><span class="tag">Critical Thinking</span><span class="tag">Effective Communication</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Continuous learning</div><h2>Certifications</h2></div>
+      <div class="card">
+        <div class="cert"><strong>Cybersecurity</strong><span>ADB Institute (ADBI) · Completed 21 September 2026</span></div>
+        <div class="cert"><strong>Network Security</strong><span>IBM SkillsBuild · Completed 16 September 2026</span></div>
+        <div class="cert"><strong>Introduction to Cybersecurity</strong><span>Cisco Networking Academy · Certified 27 January 2026</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="interests" style="background:#fff">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Beyond the classroom</div><h2>Areas of Interest</h2></div>
+      <div class="interests">
+        <div class="interest">Teaching &amp; Education</div>
+        <div class="interest">Research &amp; Innovation</div>
+        <div class="interest">Technology Development</div>
+        <div class="interest">Community Development</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Let's connect</div><h2>Contact Me</h2><p class="lead">For professional enquiries, collaboration and opportunities, you are welcome to get in touch.</p></div>
+      <div class="contact-grid">
+        <div class="contact-card"><small>Email</small><a href="mailto:gambobasiru001@gmail.com">gambobasiru001@gmail.com</a></div>
+        <div class="contact-card"><small>Phone</small><a href="tel:+2349025752217">+234 902 575 2217</a></div>
+        <div class="contact-card"><small>Location</small><p>Jata Zareku, Miga LGA, Jigawa State, Nigeria</p></div>
+        <div class="contact-card"><small>References</small><p>Available upon request.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> Gambo Basiru. All rights reserved.</div></footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

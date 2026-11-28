@@ -230,7 +230,67 @@
       </div>
     </div>
   </section>
-</main>
+
+<section id="ask-question">
+  <div class="wrap">
+    <h2>Ask Me a Question</h2>
+    <p>Have a question about my education, experience or skills? Send it to me on WhatsApp.</p>
+    <form onsubmit="sendQuestion(event)">
+      <input id="question-name" type="text" placeholder="Your name" required>
+      <textarea id="question-text" placeholder="Write your question here..." required></textarea>
+      <button type="submit">Send Question on WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Frequently Asked Questions</h2>
+    <details>
+      <summary>Who is Gambo Basiru?</summary>
+      <p>I am a Computer Science graduate from Sule Lamido University, Nigeria.</p>
+    </details>
+    <details>
+      <summary>What did you study?</summary>
+      <p>I studied B.Sc. Computer Science.</p>
+    </details>
+    <details>
+      <summary>How can I contact you?</summary>
+      <p>You can contact me through WhatsApp using this website.</p>
+    </details>
+  </div>
+</section>
+
+<section id="visitor-feedback">
+  <div class="wrap">
+    <h2>Visitor Feedback</h2>
+    <p>Your comments and suggestions are welcome.</p>
+    <form onsubmit="sendFeedback(event)">
+      <input id="feedback-name" type="text" placeholder="Your name" required>
+      <textarea id="feedback-text" placeholder="Write your feedback..." required></textarea>
+      <button type="submit">Send Feedback on WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<script>
+function sendQuestion(event) {
+  event.preventDefault();
+  const name = document.getElementById('question-name').value;
+  const question = document.getElementById('question-text').value;
+  const message = "Website question from " + name + ": " + question;
+  window.open("https://wa.me/2349025752217?text=" + encodeURIComponent(message), "_blank");
+}
+
+function sendFeedback(event) {
+  event.preventDefault();
+  const name = document.getElementById('feedback-name').value;
+  const feedback = document.getElementById('feedback-text').value;
+  const message = "Website feedback from " + name + ": " + feedback;
+  window.open("https://wa.me/2349025752217?text=" + encodeURIComponent(message), "_blank");
+}
+</script>
+</main> 
 <footer><div class="wrap">© <span id="year"></span> Gambo Basiru. All rights reserved.</div></footer>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>

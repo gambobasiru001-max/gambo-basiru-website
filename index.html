@@ -120,7 +120,34 @@
       .wrap { width: min(100% - 28px, 1120px); }
       .facts { grid-template-columns: 1fr; }
       nav { font-size: .82rem; }
-    }
+    } 
+/* Make resource links look like buttons */
+.resource-card a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #071B3B;
+    color: #ffffff !important;
+    padding: 12px 20px;
+    margin-top: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.resource-card a:hover {
+    background: #d8b45a;
+    color: #071B3B !important;
+    transform: translateY(-2px);
+}
+
+.resource-card a:focus {
+    outline: 3px solid #d8b45a;
+    outline-offset: 3px;
+}
+
   </style>
 </head>
 <body>

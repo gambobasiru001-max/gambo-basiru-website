@@ -129,7 +129,7 @@
     <a class="brand" href="#home">GAMBO <span>BASIRU</span></a>
     <nav aria-label="Main navigation">
       <a href="#about">Biography</a><a href="#education">Education</a><a href="#experience">Experience</a>
-      <a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a>
+      <a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a><a href="#resources">Resources</a>
     </nav>
   </div>
 </header>
@@ -235,6 +235,95 @@
     </div>
   </section>
 
+<section id="resources">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">LEARN AND EXPLORE</div>
+      <h2>Computer Science Resource Centre</h2>
+      <p class="lead">
+        Discover free Computer Science tutorials, books,
+        courses, documentation and research resources.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Search Computer Science Resources</h3>
+
+      <input
+        type="search"
+        id="resourceSearch"
+        placeholder="Search Python, AI, cybersecurity, databases..."
+        oninput="filterResources()"
+      >
+
+      <button type="button" onclick="searchWeb()">
+        Search the Internet
+      </button>
+
+      <p id="resourceCount">Explore our learning resources below.</p>
+    </div>
+
+    <div class="resource-grid" id="resourceGrid">
+
+      <div class="card resource-card" data-search="python programming coding beginner tutorial">
+        <h3>Python Programming</h3>
+        <p>Learn Python programming from beginner to advanced level.</p>
+        <a href="https://docs.python.org/3/tutorial/" target="_blank">Explore Python Tutorial</a>
+      </div>
+
+      <div class="card resource-card" data-search="web development html css javascript">
+        <h3>Web Development</h3>
+        <p>Learn HTML, CSS, JavaScript and modern web technologies.</p>
+        <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank">Explore Web Development</a>
+      </div>
+
+      <div class="card resource-card" data-search="computer science fundamentals algorithms programming">
+        <h3>Computer Science Fundamentals</h3>
+        <p>Study computer science concepts through university-level lessons.</p>
+        <a href="https://cs50.harvard.edu/x/" target="_blank">Explore Harvard CS50</a>
+      </div>
+
+      <div class="card resource-card" data-search="cybersecurity information security ethical hacking">
+        <h3>Cybersecurity</h3>
+        <p>Explore cybersecurity principles and web application security.</p>
+        <a href="https://owasp.org/www-project-top-ten/" target="_blank">Explore OWASP</a>
+      </div>
+
+      <div class="card resource-card" data-search="artificial intelligence machine learning AI">
+        <h3>Artificial Intelligence</h3>
+        <p>Learn machine learning and artificial intelligence concepts.</p>
+        <a href="https://developers.google.com/machine-learning/crash-course" target="_blank">Explore Google's ML Course</a>
+      </div>
+
+      <div class="card resource-card" data-search="database SQL database management">
+        <h3>Database Management</h3>
+        <p>Learn SQL and relational database fundamentals.</p>
+        <a href="https://sqlbolt.com/" target="_blank">Explore SQLBolt</a>
+      </div>
+
+      <div class="card resource-card" data-search="networking computer networks internet">
+        <h3>Computer Networking</h3>
+        <p>Explore networking courses and practical learning materials.</p>
+        <a href="https://skillsforall.com/" target="_blank">Explore Cisco Skills for All</a>
+      </div>
+
+      <div class="card resource-card" data-search="free programming courses software development">
+        <h3>Free Programming Courses</h3>
+        <p>Access practical programming lessons and projects.</p>
+        <a href="https://www.freecodecamp.org/learn/" target="_blank">Explore freeCodeCamp</a>
+      </div>
+
+      <div class="card resource-card" data-search="academic research papers journals computer science">
+        <h3>Research Papers and Journals</h3>
+        <p>Discover academic publications and Computer Science research.</p>
+        <a href="https://scholar.google.com/" target="_blank">Explore Google Scholar</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+ 
   <section class="contact" id="contact">
     <div class="wrap">
       <div class="section-head"><div class="eyebrow">Let's connect</div><h2>Contact Me</h2><p class="lead">For professional enquiries, collaboration and opportunities, you are welcome to get in touch.</p></div>
@@ -309,5 +398,42 @@ function sendFeedback(event) {
 </main> 
 <footer><div class="wrap">© <span id="year"></span> Gambo Basiru. All rights reserved.</div></footer>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+<script>
+function filterResources() {
+  const search = document.getElementById("resourceSearch").value.toLowerCase();
+  const cards = document.querySelectorAll(".resource-card");
+  let count = 0;
+
+  cards.forEach(card => {
+    const text = card.innerText.toLowerCase();
+    const keywords = (card.dataset.search || "").toLowerCase();
+
+    if (text.includes(search) || keywords.includes(search)) {
+      card.style.display = "";
+      count++;
+    } else {
+      card.style.display = "none";
+    }
+  });
+
+  document.getElementById("resourceCount").textContent =
+    count + " resources found";
+}
+
+function searchWeb() {
+  const query = document.getElementById("resourceSearch").value.trim();
+
+  if (!query) {
+    alert("Please enter a search topic.");
+    return;
+  }
+
+  window.open(
+    "https://www.google.com/search?q=" + encodeURIComponent(query + " computer science"),
+    "_blank"
+  );
+}
+</script>
 </body>
 </html>
